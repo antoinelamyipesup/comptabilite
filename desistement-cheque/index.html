@@ -213,7 +213,7 @@ function letter(v){
   y += 3;
   const items = [
     [{t:'déclare se désister purement et simplement de tous ses droits sur la provision de ce chèque constituée par le tireur entre les mains de la banque '}, bq, {t:NB + ';'}],
-    [{t:'renonce à tous recours contre cet établissement au sujet de cette provision' + NB + ';'}],
+    [{t:'renonce à tout recours contre cet établissement au sujet de cette provision' + NB + ';'}],
     [{t:'s’oblige à restituer à la banque '}, bq, {t:' le chèque dont il s’agit s’il revient entre ses mains.'}]
   ];
   for (const it of items){ ops.push({k:'t', x:L, y, t:'-', c:'#000000', pt}); y = para(ops, it, L + 5, y, W - 5, {just:true}) + 1; }
