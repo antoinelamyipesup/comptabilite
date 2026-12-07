@@ -128,13 +128,13 @@ const NAVY = '#1D416F', PH = '#8fa9c4', NB = ' ';
 const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const TEL = 'Tél.' + NB + ': 01 42 77 27 26';
 const ENT = {
-  ipesup: {nom:'IPESUP', logo:'ipesup', sig:{par:'Mme Pauline YBERT, comptable', ligne:'Pauline YBERT, Comptable', note:'Pauline Ybert, comptable'}, foot:[
+  ipesup: {nom:'IPESUP', logo:'ipesup', sig:{par:'Mme Pauline YBERT, comptable', lignes:['Pauline YBERT','Comptable'], note:'Pauline Ybert, comptable'}, foot:[
     'SAS IPESUP • 101, boulevard Raspail • 75006 Paris • ' + TEL + ' • www.ipesup.fr',
     'SAS au capital de 7 622,45 € • RCS Paris B 322 557 802 • Siret 322 557 802 00053 • TVA FR60322557802']},
-  prepasup: {nom:'PREPASUP', logo:'prepasup', sig:{par:'M. Abel LOTTIN', ligne:'Abel LOTTIN', note:'Abel Lottin'}, foot:[
+  prepasup: {nom:'PREPASUP', logo:'prepasup', sig:{par:'M. Abel LOTTIN, comptable', lignes:['Abel LOTTIN','Comptable'], note:'Abel Lottin, comptable'}, foot:[
     'SAS PREPASUP • 101, boulevard Raspail • 75006 Paris • ' + TEL + ' • www.ipesup.fr',
     'SAS au capital de 7 500 € • RCS Paris B 322 624 313 • Siret 322 624 313 00068 • TVA FR64322624313']},
-  groupe: {nom:'GROUPE IPESUP', logo:'groupe', sig:{par:'Mme Laurence PENNERA, secrétaire générale', ligne:'Laurence PENNERA, Secrétaire Générale', note:'Laurence Pennera, secrétaire générale'}, foot:[
+  groupe: {nom:'GROUPE IPESUP', logo:'groupe', sig:{par:'Mme Laurence PENNERA, secrétaire générale', lignes:['Laurence PENNERA','Secrétaire Générale'], note:'Laurence Pennera, secrétaire générale'}, foot:[
     'SAS GROUPE IPESUP • 101, boulevard Raspail • 75006 Paris • ' + TEL + ' • www.ipesup.fr',
     'SAS au capital de 25 944 578 € • RCS Paris B 830 141 248 • Siret 830 141 248 00021 • TVA FR69830141248']}
 };
@@ -219,7 +219,8 @@ function letter(v){
   for (const it of items){ ops.push({k:'t', x:L, y, t:'-', c:'#000000', pt}); y = para(ops, it, L + 5, y, W - 5, {just:true}) + 1; }
   y += 4;
   y = para(ops, [{t:'Nous vous prions d’agréer, Madame, Monsieur, l’expression de notre considération distinguée.'}], L, y, W, {ind:10, just:true});
-  ops.push({k:'t', x:Math.min(X2, L + W - tw(v.ent.sig.ligne, false, pt)), y:y + 12, t:v.ent.sig.ligne, c:'#000000', pt});
+  const sl = v.ent.sig.lignes, sx = Math.min(X2, L + W - Math.max(...sl.map(s => tw(s, false, pt))));
+  sl.forEach((s,i) => ops.push({k:'t', x:sx, y:y + 12 + i*lh, t:s, c:'#000000', pt}));
   const foot = v.ent.foot, fy = 284.6 - (foot.length - 1) * 3.8;
   ops.push({k:'l', x1:L, y1:fy - 5, x2:L + W, y2:fy - 5, c:'#0089C7', lw:.25});
   foot.forEach((t,i) => ops.push({k:'t', x:105, y:fy + i*3.8, t, c:NAVY, pt:7.5, a:'c'}));
